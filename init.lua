@@ -28,7 +28,7 @@ local function read_input(day, example)
 	return f:read("*all")
 end
 
-if #arg < 3 then
+if #arg < 2 then
 	usage_err()
 	return
 end
