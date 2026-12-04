@@ -10,12 +10,12 @@ end
 --- @field Part2 PartFn
 
 --- @param day string
---- @param example boolean
+--- @param example_filename string
 --- @return string
-local function read_input(day, example)
+local function read_input(day, example_filename)
 	local filename = "input.txt"
-	if example then
-		filename = "example.txt"
+	if example_filename then
+		filename = example_filename
 	end
 	local filepath = "day" .. day .. "/" .. filename
 
@@ -35,14 +35,14 @@ end
 
 --- @type string|nil
 local day = arg[1]
-local example = arg[3] == "example"
+local example_filename = arg[3]
 
 if not day or tonumber(day) == nil then
 	usage_err()
 	return
 end
 
-local input = read_input(day, example)
+local input = read_input(day, example_filename)
 
 --- @type Day
 local mod = require("day" .. day)
